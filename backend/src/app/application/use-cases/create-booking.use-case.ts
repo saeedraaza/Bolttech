@@ -52,19 +52,21 @@ export class CreateBookingUseCase {
       );
     }
 
-    // Calculate total price
-    const totalPrice = this.calculateTotalPrice(car, dateRange);
+        // Calculate total price
+        const totalPrice = parseFloat(
+          this.calculateTotalPrice(car, dateRange).toFixed(2),
+        );
 
-    // Create booking (constructor validates license)
-    const booking = new Booking(
-      this.generateId(),
-      command.userId,
-      command.carId,
-      dateRange,
-      drivingLicense,
-      totalPrice,
-      new Date(),
-    );
+        // Create booking (constructor validates license)
+        const booking = new Booking(
+          this.generateId(),
+          command.userId,
+          command.carId,
+          dateRange,
+          drivingLicense,
+          totalPrice,
+          new Date(),
+        );
 
     // Save booking
     const savedBooking = await this.bookingRepository.save(booking);

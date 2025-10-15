@@ -35,8 +35,8 @@ export class GetAvailableCarsUseCase {
         car.getBrand(),
         car.getModel(),
         car.getStock(),
-        totalPrice,
-        averageDayPrice,
+        parseFloat(totalPrice.toFixed(2)),
+        parseFloat(averageDayPrice.toFixed(2)),
       );
     });
   }
