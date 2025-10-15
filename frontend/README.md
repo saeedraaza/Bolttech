@@ -16,6 +16,9 @@ npm run build
 
 # Start production server
 npm start
+
+# Run tests
+npm test
 ```
 
 Access at: http://localhost:3001
