@@ -71,7 +71,9 @@ export default function BookingForm() {
               required
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             />
-            <p className="mt-1 text-xs text-gray-500">Your unique user identifier</p>
+            <p className="mt-1 text-xs text-gray-500">
+              Your unique user identifier (in production, this would come from your login session)
+            </p>
           </div>
 
           <div>
@@ -196,11 +198,11 @@ export default function BookingForm() {
       )}
 
       <div className="mt-6 bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-lg">
-        <p className="font-medium text-sm">ℹ️ Important Notes</p>
+        <p className="font-medium text-sm">ℹ️ Business Rules</p>
         <ul className="text-xs mt-2 space-y-1 list-disc list-inside">
           <li>You can only have one booking on the same dates</li>
           <li>Your driving license must be valid through the entire booking period</li>
-          <li>Car must be available for the selected dates</li>
+          <li>Car must have available stock (stock counter doesn't reflect date-specific bookings in MVP)</li>
         </ul>
       </div>
     </div>
