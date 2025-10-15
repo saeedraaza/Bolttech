@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Inject } from '@nestjs/common';
 import { CarRepositoryPort } from '../ports/car.repository.port';
 import { GetAvailableCarsQuery, CarAvailabilityDto } from '../dtos/get-available-cars.dto';
 import { Season } from '../../domain/value-objects/season.value-object';
@@ -8,7 +8,10 @@ import { Car } from '../../domain/entities/car.entity';
 export class GetAvailableCarsUseCase {
   private readonly logger = new Logger(GetAvailableCarsUseCase.name);
 
-  constructor(private readonly carRepository: CarRepositoryPort) {}
+  constructor(
+    @Inject('CarRepositoryPort')
+    private readonly carRepository: CarRepositoryPort,
+  ) {}
 
   async execute(query: GetAvailableCarsQuery): Promise<CarAvailabilityDto[]> {
     this.logger.log(
